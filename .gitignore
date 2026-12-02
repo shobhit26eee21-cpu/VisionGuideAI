@@ -1,6 +1,22 @@
 
+# Python environment
 venv/
+.venv/
 __pycache__/
 *.pyc
+
+# Environment variables
 .env
+
+# Jupyter
 .ipynb_checkpoints/
+
+# YOLO model weights
+*.pt
+*.onnx
+*.engine
+
+# Model cache and temporary files
+weights/
+runs/
+*.log
