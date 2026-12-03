@@ -1,0 +1,1121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VisionGuideAI - Smart Vision Assistant</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1120;
+    color: #f8fafc;
+    min-height: 100vh;
+}
+
+/* WELCOME SCREEN */
+
+#welcomeScreen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background:
+        radial-gradient(circle at 15% 20%, #164e6380, transparent 35%),
+        radial-gradient(circle at 85% 80%, #1d4ed880, transparent 35%),
+        linear-gradient(135deg, #07111f, #101d35, #07111f);
+}
+
+.welcome-card {
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+    padding: 55px 30px;
+    border: 1px solid #38516e;
+    border-radius: 25px;
+    background: #111c31eF;
+    box-shadow: 0 20px 70px #0008;
+    animation: appear 0.8s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.welcome-icon {
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 22px;
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    box-shadow: 0 0 35px #0284c766;
+}
+
+.welcome-label {
+    color: #38bdf8;
+    letter-spacing: 5px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.welcome-card h1 {
+    color: #f8fafc;
+    font-size: clamp(35px, 7vw, 55px);
+    margin-bottom: 13px;
+}
+
+.welcome-subtitle {
+    color: #a9bad0;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.welcome-divider {
+    height: 1px;
+    background: #334155;
+    margin: 30px auto;
+    max-width: 350px;
+}
+
+.team-label {
+    color: #94a3b8;
+    font-size: 13px;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.team-name {
+    color: #38bdf8;
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 13px;
+}
+
+.welcome-tagline {
+    color: #cbd5e1;
+    font-size: 14px;
+    margin-bottom: 32px;
+}
+
+.get-ready {
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 16px 42px;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 8px 25px #0284c755;
+    transition: 0.25s;
+}
+
+.get-ready:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px #0284c788;
+}
+
+.welcome-footer {
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 35px;
+}
+
+/* DASHBOARD */
+
+.hidden {
+    display: none !important;
+}
+
+header {
+    padding: 20px;
+    background: #111c31;
+    border-bottom: 1px solid #263750;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 27px;
+    color: #38bdf8;
+}
+
+header p {
+    color: #a9bad0;
+    margin-top: 7px;
+    font-size: 14px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+.status {
+    padding: 12px;
+    background: #14243a;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    color: #a7f3d0;
+    font-size: 14px;
+}
+
+.camera-box {
+    position: relative;
+    width: 100%;
+    background: #000;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #334155;
+    min-height: 240px;
+}
+
+video {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 65vh;
+    object-fit: contain;
+}
+
+#overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    text-align: center;
+    padding: 20px;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+button, select {
+    padding: 13px 17px;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.start {
+    background: #0284c7;
+    color: white;
+}
+
+.stop {
+    background: #dc2626;
+    color: white;
+}
+
+.secondary {
+    background: #263750;
+    color: white;
+}
+
+select {
+    background: #263750;
+    color: white;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 18px;
+}
+
+.panel {
+    background: #14243a;
+    border: 1px solid #263750;
+    border-radius: 12px;
+    padding: 17px;
+    min-width: 0;
+}
+
+.panel h3 {
+    color: #38bdf8;
+    margin-bottom: 12px;
+    font-size: 17px;
+}
+
+.panel p {
+    color: #cbd5e1;
+    line-height: 1.7;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+#detections {
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.detection {
+    background: #20334d;
+    padding: 11px;
+    border-radius: 8px;
+    margin-bottom: 9px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.danger {
+    border-left: 4px solid #ef4444;
+}
+
+.normal {
+    border-left: 4px solid #22c55e;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+@media(max-width:650px) {
+    .container {
+        padding: 12px;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .controls button,
+    .controls select {
+        flex: 1 1 42%;
+    }
+
+    video {
+        max-height: 55vh;
+    }
+
+    .welcome-card {
+        padding: 40px 20px;
+    }
+
+    .team-name {
+        font-size: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME SCREEN -->
+
+<section id="welcomeScreen">
+
+    <div class="welcome-card">
+
+        <div class="welcome-icon">👁️</div>
+
+        <div class="welcome-label">WELCOME TO</div>
+
+        <h1>VISIONGUIDE AI</h1>
+
+        <p class="welcome-subtitle">
+            AI-Powered Smart Vision Assistant
+        </p>
+
+        <div class="welcome-divider"></div>
+
+        <p class="team-label">PRESENTED BY</p>
+
+        <div class="team-name">TEAM TECH TITANS</div>
+        <p class="welcome-tagline">
+            Your Smart Vision. Your Safer World.
+        </p>
+
+        <button class="get-ready" id="getReadyBtn">
+            GET READY →
+        </button>
+
+        <p class="welcome-footer">
+            AI Object Detection Assistant
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- EXISTING DASHBOARD -->
+
+<div id="dashboard" class="hidden">
+
+    <header>
+        <h1>VisionGuideAI</h1>
+        <p>AI-Powered Smart Vision Assistant</p>
+    </header>
+
+    <main class="container">
+
+        <div class="status" id="status">
+            Checking AI backend...
+        </div>
+
+        <section class="camera-box">
+
+            <video id="video" autoplay playsinline muted></video>
+
+            <canvas id="overlay"></canvas>
+
+            <div class="placeholder" id="placeholder">
+                Camera band hai. Start Camera par click karo.
+            </div>
+
+        </section>
+
+        <div class="controls">
+
+            <button class="start" id="startBtn">
+                Start Camera
+            </button>
+
+            <button class="stop" id="stopBtn" disabled>
+                Stop Camera
+            </button>
+
+            <button class="secondary" id="muteBtn">
+                Mute Voice
+            </button>
+
+            <select id="language">
+                <option value="hindi">Hindi Voice</option>
+                <option value="english">English Voice</option>
+            </select>
+
+        </div>
+
+        <div class="grid">
+
+            <section class="panel">
+                <h3>Detection Results</h3>
+                <div id="detections">
+                    <p>Camera start hone ke baad objects yahan dikhenge.</p>
+                </div>
+            </section>
+
+            <section class="panel">
+                <h3>Voice Alert</h3>
+                <p id="alert">
+                    Abhi koi alert nahi hai.
+                </p>
+                <br>
+                <p id="cameraInfo">Camera: Not started</p>
+                <p id="fpsInfo">Detection: Waiting</p>
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer>
+        VisionGuideAI | AI Object Detection Assistant
+    </footer>
+
+</div>
+
+
+<script>
+
+const API_URL = "http://127.0.0.1:8000";
+
+const welcomeScreen = document.getElementById("welcomeScreen");
+const dashboard = document.getElementById("dashboard");
+const getReadyBtn = document.getElementById("getReadyBtn");
+
+const video = document.getElementById("video");
+const canvas = document.getElementById("overlay");
+const ctx = canvas.getContext("2d");
+
+const statusBox = document.getElementById("status");
+const placeholder = document.getElementById("placeholder");
+
+const startBtn = document.getElementById("startBtn");
+const stopBtn = document.getElementById("stopBtn");
+const muteBtn = document.getElementById("muteBtn");
+
+const languageSelect = document.getElementById("language");
+
+const detectionsBox = document.getElementById("detections");
+const alertBox = document.getElementById("alert");
+
+const cameraInfo = document.getElementById("cameraInfo");
+const fpsInfo = document.getElementById("fpsInfo");
+
+let stream = null;
+let running = false;
+let muted = false;
+let busy = false;
+let timer = null;
+let backendTimer = null;
+let latestDetections = [];
+
+const sessionId = (
+    window.crypto && crypto.randomUUID
+        ? crypto.randomUUID()
+        : "session-" + Date.now()
+);
+
+
+// ==================================================
+// ENTER DASHBOARD
+// ==================================================
+
+getReadyBtn.addEventListener("click", () => {
+
+    welcomeScreen.classList.add("hidden");
+    dashboard.classList.remove("hidden");
+
+    checkBackend();
+
+    if (!backendTimer) {
+        backendTimer = setInterval(checkBackend, 15000);
+    }
+
+});
+
+
+// ==================================================
+// BACKEND CHECK
+// ==================================================
+
+async function checkBackend() {
+
+    try {
+
+        const response = await fetch(
+            API_URL + "/api/health"
+        );
+
+        if (!response.ok) {
+            throw new Error("Backend unavailable");
+        }
+
+        const data = await response.json();
+
+        if (data.model_loaded) {
+
+            statusBox.textContent =
+                "AI Backend Online | YOLO Model Ready";
+
+        } else {
+
+            statusBox.textContent =
+                "Backend Online | Model not loaded";
+
+        }
+
+    } catch (error) {
+
+        statusBox.textContent =
+            "Backend connection failed. Start the AI server first.";
+
+    }
+}
+
+
+// ==================================================
+// START CAMERA
+// ==================================================
+
+async function startCamera() {
+
+    try {
+
+        if (!navigator.mediaDevices ||
+            !navigator.mediaDevices.getUserMedia) {
+
+            throw new Error(
+                "Camera API unavailable. Use localhost or HTTPS."
+            );
+
+        }
+
+        statusBox.textContent =
+            "Requesting camera permission...";
+
+        stream = await navigator.mediaDevices.getUserMedia({
+
+            audio: false,
+
+            video: {
+                facingMode: "environment",
+                width: {
+                    ideal: 1280
+                },
+                height: {
+                    ideal: 720
+                }
+            }
+
+        });
+
+        video.srcObject = stream;
+
+        await video.play();
+
+        running = true;
+
+        placeholder.style.display = "none";
+
+        startBtn.disabled = true;
+        stopBtn.disabled = false;
+
+        const track = stream.getVideoTracks()[0];
+        const settings = track.getSettings();
+
+        cameraInfo.textContent =
+            "Camera: " +
+            (settings.width || "?") +
+            " x " +
+            (settings.height || "?");
+
+        statusBox.textContent =
+            "Camera running | AI Detection Active";
+
+        clearCanvas();
+
+        detectLoop();
+
+    } catch (error) {
+
+        console.error(error);
+
+        statusBox.textContent =
+            "Camera Error: " + error.message;
+
+        alert(
+            "Camera start nahi hua: " + error.message
+        );
+
+    }
+
+}
+
+
+// ==================================================
+// STOP CAMERA
+// ==================================================
+
+function stopCamera() {
+
+    running = false;
+
+    if (timer) {
+        clearTimeout(timer);
+        timer = null;
+    }
+
+    if (stream) {
+
+        stream.getTracks().forEach(
+            track => track.stop()
+        );
+
+        stream = null;
+    }
+
+    video.srcObject = null;
+
+    busy = false;
+    latestDetections = [];
+
+    clearCanvas();
+
+    placeholder.style.display = "flex";
+
+    startBtn.disabled = false;
+    stopBtn.disabled = true;
+
+    cameraInfo.textContent = "Camera: Not started";
+    fpsInfo.textContent = "Detection: Stopped";
+
+    statusBox.textContent = "Camera stopped.";
+
+}
+
+
+// ==================================================
+// DRAW DETECTION BOXES
+// ==================================================
+
+function clearCanvas() {
+
+    ctx.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+}
+
+
+function drawDetections(detections, imageWidth, imageHeight) {
+
+    const rect = video.getBoundingClientRect();
+
+    const videoRatio = video.videoWidth / video.videoHeight;
+    const displayRatio = rect.width / rect.height;
+
+    let renderedWidth;
+    let renderedHeight;
+    let offsetX = 0;
+    let offsetY = 0;
+
+    if (videoRatio > displayRatio) {
+
+        renderedWidth = rect.width;
+        renderedHeight = rect.width / videoRatio;
+
+        offsetY = (rect.height - renderedHeight) / 2;
+
+    } else {
+
+        renderedHeight = rect.height;
+        renderedWidth = rect.height * videoRatio;
+
+        offsetX = (rect.width - renderedWidth) / 2;
+
+    }
+
+    const dpr = window.devicePixelRatio || 1;
+
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    ctx.clearRect(0, 0, rect.width, rect.height);
+
+    const scaleX = renderedWidth / imageWidth;
+    const scaleY = renderedHeight / imageHeight;
+
+    detections.forEach(item => {
+
+        const box = item.box;
+
+        const x = offsetX + box.x1 * scaleX;
+        const y = offsetY + box.y1 * scaleY;
+
+        const width = (box.x2 - box.x1) * scaleX;
+        const height = (box.y2 - box.y1) * scaleY;
+
+        const color = item.danger ? "#ef4444" : "#22c55e";
+
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2;
+
+        ctx.strokeRect(x, y, width, height);
+
+        let label =
+            item.name + " " +
+            Math.round(item.confidence * 100) + "%";
+
+        if (item.distance !== null) {
+            label += " | " + item.distance + "m";
+        }
+
+        ctx.font = "bold 13px Arial";
+
+        const textWidth = ctx.measureText(label).width;
+
+        ctx.fillStyle = color;
+
+        ctx.fillRect(
+            x,
+            Math.max(0, y - 23),
+            textWidth + 10,
+            22
+        );
+
+        ctx.fillStyle = "#ffffff";
+
+        ctx.fillText(
+            label,
+            x + 5,
+            Math.max(15, y - 7)
+        );
+
+    });
+
+}
+
+
+// ==================================================
+// SHOW DETECTIONS
+// ==================================================
+
+function showDetections(data) {
+
+    latestDetections = data.detections || [];
+
+    drawDetections(
+        latestDetections,
+        data.image_width,
+        data.image_height
+    );
+
+    if (latestDetections.length === 0) {
+
+        detectionsBox.innerHTML =
+            "<p>No objects detected.</p>";
+
+        return;
+    }
+
+    detectionsBox.innerHTML = "";
+
+    latestDetections.forEach(item => {
+
+        const div = document.createElement("div");
+
+        div.className =
+            "detection " +
+            (item.danger ? "danger" : "normal");
+
+        let details =
+            "<strong>" + escapeHTML(item.name) + "</strong>";
+
+        details +=
+            "<br>Confidence: " +
+            Math.round(item.confidence * 100) + "%";
+
+        details +=
+            "<br>Direction: " +
+            escapeHTML(item.direction);
+
+        if (item.distance !== null) {
+
+            details +=
+                "<br>Approx. distance: " +
+                item.distance + " metres";
+
+        }
+
+        if (item.danger) {
+            details += "<br>WARNING: Potential hazard";
+        }
+
+        div.innerHTML = details;
+
+        detectionsBox.appendChild(div);
+
+    });
+
+}
+
+
+function escapeHTML(value) {
+
+    return String(value).replace(
+        /[&<>"']/g,
+        char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[char]
+    );
+
+}
+
+
+// ==================================================
+// BROWSER VOICE
+// ==================================================
+
+function speakMessage(message) {
+
+    if (muted || !message) {
+        return;
+    }
+
+    if (!("speechSynthesis" in window)) {
+
+        alertBox.textContent =
+            message + " (Voice unavailable)";
+
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(message);
+
+    utterance.lang =
+        languageSelect.value === "hindi"
+            ? "hi-IN"
+            : "en-IN";
+
+    utterance.rate = 0.9;
+
+    window.speechSynthesis.speak(utterance);
+
+    alertBox.textContent = message;
+
+}
+
+
+// ==================================================
+// SEND CAMERA FRAME TO AI BACKEND
+// ==================================================
+
+async function detectLoop() {
+
+    if (!running) {
+        return;
+    }
+
+    if (busy) {
+        scheduleNext();
+        return;
+    }
+
+    if (!video.videoWidth || !video.videoHeight) {
+        scheduleNext();
+        return;
+    }
+
+    busy = true;
+
+    const startedAt = performance.now();
+
+    try {
+
+        const maxWidth = 640;
+
+        const scale = Math.min(
+            1,
+            maxWidth / video.videoWidth
+        );
+
+        const width = Math.round(video.videoWidth * scale);
+        const height = Math.round(video.videoHeight * scale);
+
+        const capture = document.createElement("canvas");
+
+        capture.width = width;
+        capture.height = height;
+
+        const captureContext = capture.getContext("2d");
+
+        // Keep camera image unmirrored.
+        captureContext.drawImage(
+            video,
+            0,
+            0,
+            width,
+            height
+        );
+
+        const blob = await new Promise(resolve => {
+
+            capture.toBlob(
+                resolve,
+                "image/jpeg",
+                0.75
+            );
+
+        });
+
+        if (!blob) {
+            throw new Error("Could not capture camera frame.");
+        }
+
+        const formData = new FormData();
+
+        formData.append("image", blob, "camera.jpg");
+        formData.append("session_id", sessionId);
+        formData.append("language", languageSelect.value);
+        formData.append("muted", String(muted));
+
+        const response = await fetch(
+            API_URL + "/api/detect",
+            {
+                method: "POST",
+                body: formData
+            }
+        );
+
+        if (!response.ok) {
+
+            const errorData = await response.json();
+
+            throw new Error(
+                errorData.detail || "Detection request failed"
+            );
+
+        }
+
+        const data = await response.json();
+
+        if (!running) {
+            return;
+        }
+
+        showDetections(data);
+
+        if (data.alert) {
+            speakMessage(data.alert);
+        }
+
+        const elapsed =
+            Math.round(performance.now() - startedAt);
+
+        fpsInfo.textContent =
+            "Detection response: " + elapsed + " ms";
+
+        statusBox.textContent =
+            "AI Detection Active | " +
+            data.detection_count +
+            " object(s) detected";
+
+    } catch (error) {
+
+        console.error(error);
+
+        statusBox.textContent =
+            "Detection Error: " + error.message;
+
+    } finally {
+
+        busy = false;
+        scheduleNext();
+
+    }
+
+}
+
+
+// ==================================================
+// CONTROL DETECTION SPEED
+// ==================================================
+
+function scheduleNext() {
+
+    if (!running) {
+        return;
+    }
+
+    timer = setTimeout(
+        detectLoop,
+        700
+    );
+
+}
+
+
+// ==================================================
+// BUTTON EVENTS
+// ==================================================
+
+startBtn.addEventListener(
+    "click",
+    startCamera
+);
+
+stopBtn.addEventListener(
+    "click",
+    stopCamera
+);
+
+muteBtn.addEventListener(
+    "click",
+    () => {
+
+        muted = !muted;
+
+        muteBtn.textContent =
+            muted ? "Unmute Voice" : "Mute Voice";
+
+        if (muted) {
+            window.speechSynthesis.cancel();
+        }
+
+    }
+);
+
+languageSelect.addEventListener(
+    "change",
+    () => {
+
+        if ("speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+        }
+
+    }
+);
+
+window.addEventListener(
+    "resize",
+    () => {
+
+        if (video.videoWidth && latestDetections.length) {
+            clearCanvas();
+        }
+
+    }
+);
+
+window.addEventListener(
+    "beforeunload",
+    stopCamera
+);
+
+</script>
+
+</body>
+</html>
